@@ -1,0 +1,9 @@
+metric,result
+Total assigned customers,42000.0
+Free delivery customers,21098.0
+Control customers,20902.0
+Free delivery percentage,50.23
+Control percentage,49.77
+Duplicate customer IDs,0.0
+Missing values,0.0
+Randomization balance p-value,0.3413494046
