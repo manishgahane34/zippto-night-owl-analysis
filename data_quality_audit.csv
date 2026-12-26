@@ -1,0 +1,6 @@
+Issue,Affected rows before dedup,Affected rows after dedup,Fix
+Duplicate order IDs,3702,3702,Keep one row per order_id; prefer app row (IST)
+UTC timestamp rows,102224,102224,Convert legacy_pos UTC timestamps to Asia/Kolkata
+Non-canonical city spelling rows,102359,101186,Map known aliases to four canonical city names
+Test orders,917,900,Exclude is_test=True rows from analysis
+Refund rows (negative GMV),10128,10005,Keep separately; link -R row to original order_id

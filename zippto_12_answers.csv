@@ -1,0 +1,13 @@
+Question,Business question,Answer,Query / calculation
+1,"Delivered orders, all weeks",316981,COUNT(*) FROM cleaned_orders WHERE status='DELIVERED' AND is_test=FALSE
+2,Net GMV by city since launch (ranked),"[{'city_clean': 'Bengaluru', 'net_gmv': 32123771.74, 'rank': 1}, {'city_clean': 'Mumbai', 'net_gmv': 29164027.49, 'rank': 2}, {'city_clean': 'Gurugram', 'net_gmv': 17017372.66, 'rank': 3}, {'city_clean': 'Hyderabad', 'net_gmv': 16815852.52, 'rank': 4}]",GROUP BY city; SUM(delivered_gmv) - SUM(refunded_gmv linked by original order_id)
+3,Night order share since launch (%),16.8904,100 * COUNT(hour in 0..3) / COUNT(all delivered orders since launch)
+4,"AOV (GMV), Night and Day","{'Night': 475.08, 'Day': 575.3}",AVG(gmv) GROUP BY hour_band for delivered orders since launch
+5,"On-time %, Night and Day","{'Night': 80.31, 'Day': 66.58}",100 * AVG(delivered_minutes <= promised_minutes) GROUP BY hour_band
+6,"Contribution margin/order, Night and Day","{'Night': -24.36, 'Day': 94.88}",SUM(net_revenue-rider_cost-packaging_cost-store_night_cost_pool)/COUNT(orders)
+7,City with most negative night CM/order,Hyderabad,GROUP BY city; (SUM(net_revenue-rider-packaging)-all city store-night costs)/night orders
+8,Night repeat rate (%),85.7159,100 * customers with >=2 night orders / customers with >=1 night order
+9,"Refund rate, Night and Day (%)","{'Night': 2.719, 'Day': 1.81}",100 * SUM(abs(linked refund GMV)) / SUM(delivered GMV) GROUP BY hour_band
+10,Duplicate order rows removed,3702,COUNT(raw rows) - COUNT(DISTINCT order_id) after one row per order_id
+11,Raw UTC timestamp rows,102224,COUNT(*) WHERE created_at string ends with 'Z'
+12,Night orders per assigned user and lift,"{'free_delivery': 0.746706, 'control': 0.650129, 'lift_pct': 14.855}",Night order count per assigned customer in each randomized group; lift=(free/control-1)*100
