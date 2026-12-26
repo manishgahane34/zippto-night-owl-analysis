@@ -78,5 +78,5 @@ Conclusion
 
 The analysis highlights that night operations have strong repeat customer behavior but currently generate negative contribution margin per order. Improving delivery efficiency, order economics, and operational costs will be important for sustainable growth.
 
-**Project:** Zippto Night Owl Business Analytics  
-**Created by:** Manish Gahane
+Project: Zippto Night Owl Business Analytics  
+Created by: Manish Gahane
